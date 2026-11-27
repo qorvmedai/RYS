@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== GLOBAL RESETS & BASE ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #17243A;
+  background-color: #FFFFFF;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background-color: #B88B4A;
+  color: #FFFFFF;
+}
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+.font-heading {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ===== SMOOTH SECTION TRANSITIONS ===== */
+section {
+  position: relative;
+}
+
+/* ===== CTA BUTTON ===== */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #17243A;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  padding: 1.125rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(184, 139, 74, 0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cta-button:hover {
+  background-color: #B88B4A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184, 139, 74, 0.25);
+}
+
+.cta-button:hover::after {
+  opacity: 1;
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* ===== ACCENT LINE ===== */
+.accent-line {
+  width: 48px;
+  height: 3px;
+  background-color: #B88B4A;
+}
+
+/* ===== IMAGE PLACEHOLDER ===== */
+.image-placeholder {
+  background-color: #F6F7F5;
+  border: 2px dashed #d4d7dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: #626B78;
+  font-size: 0.875rem;
+  transition: border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+
+.image-placeholder:has(img) {
+  border: none;
+  background-color: transparent;
+}
+
+/* ===== FADE-IN ANIMATION ===== */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.fade-in-section.is-visible .stagger-1 { transition-delay: 0.1s; }
+.fade-in-section.is-visible .stagger-2 { transition-delay: 0.2s; }
+.fade-in-section.is-visible .stagger-3 { transition-delay: 0.3s; }
+.fade-in-section.is-visible .stagger-4 { transition-delay: 0.4s; }
+
+/* ===== PULL QUOTE ===== */
+.pull-quote {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 3px solid #B88B4A;
+}
+
+/* ===== LEARNING OUTCOME CARD ===== */
+.outcome-card {
+  position: relative;
+  padding: 2rem 1.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid #e8eaed;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.outcome-card:hover {
+  border-color: #B88B4A;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(23, 36, 58, 0.06);
+}
+
+.outcome-card .outcome-number {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba(184, 139, 74, 0.15);
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+}
+
+/* ===== AUDIENCE CARD ===== */
+.audience-card {
+  position: relative;
+  padding: 2.5rem 2rem;
+  background-color: #FFFFFF;
+  border: 1px solid #e8eaed;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.audience-card:hover {
+  border-color: #B88B4A;
+  box-shadow: 0 8px 30px rgba(23, 36, 58, 0.06);
+}
+
+.audience-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #B88B4A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.audience-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ===== RESPONSIVE HELPERS ===== */
+@media (max-width: 640px) {
+  .cta-button {
+    width: 100%;
+    padding: 1.125rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+}
