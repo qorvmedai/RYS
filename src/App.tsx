@@ -5,7 +5,7 @@ const REGISTRATION_URL = '#REGISTRATION_LINK'
 
 /* ─── Intersection Observer hook for fade-in animations ─── */
 function useFadeIn() {
-  const ref = useRef<HTMLElement | null>(null)
+  const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const el = ref.current
@@ -47,17 +47,15 @@ function CTAButton({ id }: { id: string }) {
 }
 
 /* ─── Section wrapper with fade-in ─── */
-function FadeSection({ children, className = '', tag = 'section' }: {
+function FadeSection({ children, className = '' }: {
   children: React.ReactNode
   className?: string
-  tag?: 'section' | 'div'
 }) {
   const ref = useFadeIn()
-  const Tag = tag
   return (
-    <Tag ref={ref as React.Ref<HTMLElement>} className={`fade-in-section ${className}`}>
+    <section ref={ref} className={`fade-in-section ${className}`}>
       {children}
-    </Tag>
+    </section>
   )
 }
 
